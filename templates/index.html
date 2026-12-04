@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Voice Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Voice Studio 🎙️</h1>
+
+    <p class="subtitle">
+        Convert your text into speech using standard or cloned voices.
+    </p>
+
+    <form method="POST">
+
+        <label>Enter your text</label>
+
+        <textarea name="text" rows="6"
+        placeholder="Type something here..." required></textarea>
+
+        <label>Select voice type</label>
+
+        <select name="speech_type">
+            <option value="standard">Standard Voice (gTTS)</option>
+            <option value="cloned">My Cloned Voice</option>
+        </select>
+
+        <label>Select language</label>
+
+        <select name="language">
+            <option value="en-IN">English</option>
+            <option value="ta-IN">Tamil</option>
+        </select>
+
+        <button type="submit">Generate Speech 🎧</button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">
+            <h3>Something went wrong</h3>
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if audio_file %}
+        <div class="result">
+
+            <h3>✅ Your audio is ready!</h3>
+
+            <audio controls>
+                <source src="{{ url_for('static', filename=audio_file) }}"
+                type="{{ 'audio/wav' if audio_file.endswith('.wav') else 'audio/mpeg' }}">
+            </audio>
+
+            <br><br>
+
+            <a href="{{ url_for('static', filename=audio_file) }}" download>
+                Download Audio
+            </a>
+
+        </div>
+    {% endif %}
+
+    <div class="footer">
+        AI Voice Studio | English & Tamil Voice Generation
+    </div>
+
+</div>
+
+</body>
+</html>
